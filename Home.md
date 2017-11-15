@@ -1,6 +1,9 @@
 Welcome to the blast_CAZymes wiki!
 
 Prepare water metagenome
+Metagenomes were sequenced by JGI. Files were downloaded from IMG as zipped filer. The zipped directory contains two separate directories (Helgoland_spring_X and Helgoland_spring_XX).
+I copied the filtered reads: YYYMMDD-IDNumber.BARCODE.filter-METAGENOME.fastq.gz from the zipped file
+
 sequenced:
 insert site 240 +/-35
 2x150 PE reads
@@ -34,4 +37,39 @@ Then do ORF prediction and protein translation using FragGenScan ...
 `mv *ORF* ./FragGeSc`
 
 .. and prodigal
+
+
+
+
+
+
+
+Prepare sed metagenome
+sequenced:
+insert site 500-600
+2x250 PE reads
+each sample was sequenced in two separate runs (428/424)
+sample A, B, C, D
+
+`for i in $(ls);`
+`do reformat.sh in="$i" out="$i".fasta;`
+`done`
+
+mkdir fasta
+mv *fasta ./fasta
+cd fasta
+
+trim sedimentary metagenomic reads as the water metagenomic reads and the metatranscriptomic reads were trimmed
+In contrast to the water column reads, these reads are not mergable
+
+`for i in $(ls);`
+`do bbmerge.sh in="$i" interleaved=true out="$i".merged.fasta qtrim=t trimq=15 overwrite=t merge=f;`
+`done`
+
+`mkdir merged`
+`mv *merged* ./merged`
+`cd merged`
+
+
+
 
