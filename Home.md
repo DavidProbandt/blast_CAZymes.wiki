@@ -38,9 +38,7 @@ input: interleaved unfiltered reads
 `cd subs`
 
 Then do ORF prediction and protein translation using FragGenScan ...
-`for i in $(ls);`
-`do /bioinf/software/fraggenescan/fraggenescan-1.19/run_FragGeneScan.pl -genome="$i" -out="$i"_ORF.fasta -complete=0 -train=illumina_10 -thread=20;`
-`done`
+`for i in $(ls); do /bioinf/software/fraggenescan/fraggenescan-1.19/run_FragGeneScan.pl -genome="$i" -out="$i"_ORF.fasta -complete=0 -train=illumina_10 -thread=20; done`
 `mkdir FragGeSc`
 `mv *ORF* ./FragGeSc`
 
@@ -71,7 +69,7 @@ trim sedimentary metagenomic reads as the water metagenomic reads and the metatr
 In contrast to the water column reads, these reads are not mergable
 
 `for i in $(ls);`
-`do bbmerge.sh in="$i" interleaved=true out="$i".merged.fasta qtrim=t trimq=15 overwrite=t merge=f;`
+`do bbmerge.sh in="$i" interleaved=true outu="$i".merged.fasta qtrim=t trimq=15 overwrite=t merge=f;`
 `done`
 
 `mkdir merged`
@@ -86,7 +84,7 @@ Now all single merged files need to be concatenated into one file that is named 
 `cat *D* >sed_DNA_20160524_deep.fasta`
 
 `mkdir cat`
-`mv *DNA* ./cat`
+`mv *DNA* ./cat/`
 `cd cat/`
 
 
@@ -102,6 +100,6 @@ Now all single merged files need to be concatenated into one file that is named 
 
 `for i in $(ls);`
 `do /bioinf/software/fraggenescan/fraggenescan-1.19/run_FragGeneScan.pl -genome="$i" -out="$i"_ORF.fasta -complete=0 -train=illumina_10 -thread=20;`
-
+`done`
 
 
