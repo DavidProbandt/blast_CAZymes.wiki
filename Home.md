@@ -76,14 +76,14 @@ In contrast to the water column reads, these reads are not mergable
 
 `mkdir merged`
 `mv *merged* ./merged`
-`cd merged`
+`cd merged/`
 
 Now all single merged files need to be concatenated into one file that is named after sequenced nucleic acid, origin, and Date
 
-`cat *A* sed_DNA_20160317.fasta`
-`cat *B* sed_DNA_20160420.fasta`
-`cat *C* sed_DNA_20160524.fasta`
-`cat *D* sed_DNA_20160524_deep.fasta`
+`cat *A* >sed_DNA_20160317.fasta`
+`cat *B* >sed_DNA_20160420.fasta`
+`cat *C* >sed_DNA_20160524.fasta`
+`cat *D* >sed_DNA_20160524_deep.fasta`
 
 
 `for i in $(ls);`
