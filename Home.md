@@ -85,11 +85,23 @@ Now all single merged files need to be concatenated into one file that is named 
 `cat *C* >sed_DNA_20160524.fasta`
 `cat *D* >sed_DNA_20160524_deep.fasta`
 
+`mkdir cat`
+`mv *DNA* ./cat`
+`cd cat/`
 
-`for i in $(ls);`
+
+
+`for i in $(ls *.fasta);`
 `do reformat.sh in="$i" out="$i"subs.fasta reads=4000000;`
 `done`
 
+`mkdir subs`
+`mv *subs* ./subs/`
+`cd subs/`
+
+
+`for i in $(ls);`
+`do /bioinf/software/fraggenescan/fraggenescan-1.19/run_FragGeneScan.pl -genome="$i" -out="$i"_ORF.fasta -complete=0 -train=illumina_10 -thread=20;`
 
 
 
