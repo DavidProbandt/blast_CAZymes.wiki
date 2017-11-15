@@ -29,6 +29,14 @@ input: interleaved unfiltered reads
 `mv *merged* ./merged`
 `cd merged`
 
+`for i in $(ls);`
+`do reformat.sh in="$i" out="$i"subs.fasta reads=4000000;`
+`done`
+
+`mkdir subs`
+`mv *subs* ./subs`
+`cd subs`
+
 Then do ORF prediction and protein translation using FragGenScan ...
 `for i in $(ls);`
 `do /bioinf/software/fraggenescan/fraggenescan-1.19/run_FragGeneScan.pl -genome="$i" -out="$i"_ORF.fasta -complete=0 -train=illumina_10 -thread=20;`
@@ -69,6 +77,18 @@ In contrast to the water column reads, these reads are not mergable
 `mkdir merged`
 `mv *merged* ./merged`
 `cd merged`
+
+Now all single merged files need to be concatenated into one file that is named after sequenced nucleic acid, origin, and Date
+
+`cat *A* sed_DNA_20160317.fasta`
+`cat *B* sed_DNA_20160420.fasta`
+`cat *C* sed_DNA_20160524.fasta`
+`cat *D* sed_DNA_20160524_deep.fasta`
+
+
+`for i in $(ls);`
+`do reformat.sh in="$i" out="$i"subs.fasta reads=4000000;`
+`done`
 
 
 
