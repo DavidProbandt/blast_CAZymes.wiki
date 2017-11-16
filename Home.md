@@ -1,5 +1,7 @@
 Welcome to the blast_CAZymes wiki!
 
+***
+
 Prepare water metagenome
 Metagenomes were sequenced by JGI. Files were downloaded from IMG as zipped filer. The zipped directory contains two separate directories (Helgoland_spring_X and Helgoland_spring_XX).
 I copied the filtered reads: YYYMMDD-IDNumber.BARCODE.filter-METAGENOME.fastq.gz from the zipped file
@@ -43,6 +45,8 @@ Then do ORF prediction and protein translation using FragGenScan ...
 `mv *ORF* ./FragGeSc`
 
 
+
+***
 
 
 Prepare sed metagenome
