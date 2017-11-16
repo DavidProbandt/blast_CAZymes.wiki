@@ -103,3 +103,12 @@ Now all single merged files need to be concatenated into one file that is named 
 `done`
 
 
+`mkdir ORF`
+`mv *ORF* ./ORF/`
+`cd ORF/`
+the faa file is the one with the amino acid sequence
+
+mkdir AA
+mv *faa ./AA/
+cd AA/
+
