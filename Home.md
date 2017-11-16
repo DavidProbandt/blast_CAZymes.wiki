@@ -42,11 +42,6 @@ Then do ORF prediction and protein translation using FragGenScan ...
 `mkdir FragGeSc`
 `mv *ORF* ./FragGeSc`
 
-.. and prodigal
-
-
-
-
 
 
 
@@ -108,7 +103,27 @@ Now all single merged files need to be concatenated into one file that is named 
 `cd ORF/`
 the faa file is the one with the amino acid sequence
 
-mkdir AA
-mv *faa ./AA/
-cd AA/
+`mkdir AA`
+`mv *faa ./AA/`
+`cd AA/`
 
+# select only "long" reads of the data set
+# input protein translated reads
+# the nucleotides were at max 234 bases which equals to 78AA. I therefore chose to only look at transcript reads with a length of 200-234nt/66-78 AA
+
+`for i in $(ls); do `
+`perl /bioinf/home/dproband/scripts/Fasta_by_length.pl "$i" 66 78 "$i".sort`
+`;done`
+
+`mkdir sort`
+`mv *sort ./sort/`
+`cd sort/`
+
+# subset reads
+# find out lowest number of reads manually. Fill in automatically later
+
+`for i in $(ls); do `
+`reformat.sh in="$i" out="$i".sorted.subs.fna reads=2148040;`
+`done`
+
+ 
