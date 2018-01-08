@@ -111,23 +111,6 @@ the faa file is the one with the amino acid sequence
 `mv *faa ./AA/`
 `cd AA/`
 
-***
-transcript reads were processed the same
-***
-
-# check number of reads for each data set
-
-# water_metagenomes ()
-# found here /bioinf/home/dproband/01_Settlingbloom_Transcriptomics/AfterThesisSubmissin/sed_metagenomes/AA$ ls
-#sed_DNA_20160317.fastasubs.fasta_ORF.fasta.faa:4027085
-#sed_DNA_20160420.fastasubs.fasta_ORF.fasta.faa:4012072
-#sed_DNA_20160524_deep.fastasubs.fasta_ORF.fasta.faa:4001635
-#sed_DNA_20160524.fastasubs.fasta_ORF.fasta.faa:2437701
-
-
-# sed_metagenomes ()
-
-
 
 # select only "long" reads of the data set
 # input protein translated reads
@@ -149,3 +132,31 @@ transcript reads were processed the same
 `done`
 
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+***
+transcript reads were processed the same
+***
+
+# check number of reads for each data set
+
+# water_metagenomes ()
+# found here /bioinf/home/dproband/01_Settlingbloom_Transcriptomics/AfterThesisSubmissin/sed_metagenomes/AA$ ls
+#sed_DNA_20160317.fastasubs.fasta_ORF.fasta.faa:4027085
+#sed_DNA_20160420.fastasubs.fasta_ORF.fasta.faa:4012072
+#sed_DNA_20160524_deep.fastasubs.fasta_ORF.fasta.faa:4001635
+#sed_DNA_20160524.fastasubs.fasta_ORF.fasta.faa:2437701
+
+
+# sed_metagenomes ()
